@@ -67,3 +67,13 @@ The Agent automatically searches market constraints (e.g., European DORA regulat
 | **Reuse Recommendation** | **Yes (Mandatory)**: A progressive, modular build integrating established ledger microservices rather than a monolithic rebuild. |
 | **Review Interval** | 6 Months (To reassess Agentic workflow velocity). |
 | **Executive Summary** | Historically, a 120-year-old bank attempting to build a custom core banking suite would suffer timeline bloat (favoring a strict "Buy" strategy). However, 2026 market data indicates high failure rates with monolithic "Buy" migrations due to integration friction and DORA regulations. By introducing **Agentic Coding** into the equation, the most strategic and compliant approach flips mathematically to a modular **Build strategy** utilizing AI code generation to progressively replace legacy architecture while maintaining absolute data sovereignty. |
+
+---
+
+## Author & License
+
+**Created By:** Yannick Huchard
+- 🌐 [yannickhuchard.com](https://yannickhuchard.com)
+- 💼 [LinkedIn Profile](https://linkedin.com/in/yhuchard)
+
+*This skill is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.*
