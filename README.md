@@ -46,6 +46,9 @@ Once installed, simply prompt your Agent:
 
 The agent will seamlessly inject the skill into its context window, browse the web for real-time market/labor statistics, calculate the multidimensional utility score, cross-check mandatory regulatory/sovereignty rules, and deliver a comprehensive **Executive Summary**.
 
+💡 **Pro Tip for Best Results:**
+To maximize the accuracy of the mathematical scoring and the strategic decision, provide the Agent with as much contextual information as possible during your prompt. Upload any relevant business cases, Excel spreadsheets, architectural constraints, local talent strengths, known tech debt, or major upcoming milestones. The more context the AI has, the more precise and actionable the resulting Utility Scores will be!
+
 ### Example Output
 
 When prompted with a scenario such as:
