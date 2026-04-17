@@ -1,6 +1,11 @@
 ---
 name: build-vs-buy-decision
 description: A multicriteria decision model for technology governance (Build vs Buy vs Rent vs Partner), structuring strategic decisions using variables, scores, and clear hypotheses.
+version: "1.0.0"
+last_updated: "2026-04-18T00:32:00+02:00"
+author: Yannick Huchard
+website: "https://yannickhuchard.com"
+linkedin: "https://linkedin.com/in/yhuchard"
 ---
 
 Voici une version structurée, exploitable dans un cadre de recherche, avec une logique de **constructs**, **mesures**, **hypothèses**, et **formules**.
