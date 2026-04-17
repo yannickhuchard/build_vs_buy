@@ -2,30 +2,39 @@
 name: build-vs-buy-decision
 description: A multicriteria decision model for technology governance (Build vs Buy vs Rent vs Partner), structuring strategic decisions using variables, scores, and clear hypotheses.
 version: "1.0.0"
-last_updated: "2026-04-18T00:32:00+02:00"
+last_updated: "2026-04-18T00:39:15+02:00"
 author: Yannick Huchard
 website: "https://yannickhuchard.com"
 linkedin: "https://linkedin.com/in/yhuchard"
 ---
 
-Voici une version structurée, exploitable dans un cadre de recherche, avec une logique de **constructs**, **mesures**, **hypothèses**, et **formules**.
+# Build vs Buy Decision Model
 
-Je te propose de le présenter comme un **modèle multicritère de décision de gouvernance technologique**. Les alternatives évaluées sont :
+Here is a structured, research-ready version of the model, featuring a logical flow of **constructs**, **metrics**, **hypotheses**, and **formulas**.
+
+It serves as a **multicriteria decision model for technology governance**. The evaluated alternatives are:
 
 * **Build**
 * **Buy**
 * **Rent**
 * **Partner**
 
-Et les stratégies d’implémentation restent des modificateurs transverses :
+The implementation strategies act as transversal modifiers:
 
 * **Reuse**
 * **Compose**
 * **Generate**
 
+## 🤖 Agent Instructions: Real-World Data Enrichment
+Before executing this model, you as the AI Agent **MUST** utilize your web search tools to gather up-to-date real-world context for the evaluation.
+1. Determine the current date and time to find the latest data.
+2. Search online for relevant industry benchmarks, current software/vendor economic realities, and geopolitical/regulatory factors that apply to the user's specific scenario.
+3. Use these real-world data points, market statistics, and economic metrics as strict anchor points to justify your 1–7 Likert scores.
+4. Cite your sources clearly in the final output to strengthen your analytical proofs.
+
 ---
 
-# 1. Structure générale du modèle
+# 1. General Model Structure
 
 ## 1.1 Alternatives
 
@@ -33,13 +42,13 @@ Et les stratégies d’implémentation restent des modificateurs transverses :
 A = {Build, Buy, Rent, Partner}
 ]
 
-## 1.2 Dimensions principales
+## 1.2 Main Dimensions
 
 [
 D = {SVS, ICS, PECS, TMAS, EAS, CCSS, RES, FRS, OVS}
 ]
 
-où :
+Where:
 
 * **SVS** = Strategic Value Score
 * **ICS** = Internal Capability Score
@@ -53,28 +62,28 @@ où :
 
 ---
 
-# 2. Tableau complet des variables, définitions, échelles, hypothèses et formules
+# 2. Complete Variable Table, Definitions, Scales, and Hypotheses
 
 ## 2.1 Strategic Value Score (SVS)
 
-| Code | Variable                        | Définition                                                                         | Échelle    | Sens                                          | Hypothèse principale                                                         |
-| ---- | ------------------------------- | ---------------------------------------------------------------------------------- | ---------- | --------------------------------------------- | ---------------------------------------------------------------------------- |
-| SV1  | Core Strategic Relevance        | Mesure à quel point la capacité est au cœur du modèle d’affaires                   | Likert 1–7 | Plus élevé = plus stratégique                 | Plus la capacité est stratégique, plus **Build** ou **Partner** est favorisé |
-| SV2  | Differentiation Contribution    | Mesure la contribution à la différenciation concurrentielle                        | Likert 1–7 | Plus élevé = plus différenciant               | Plus la différenciation est forte, moins **Buy standard** est approprié      |
-| SV3  | Innovation/Disruption Potential | Mesure le potentiel de création de nouveaux usages, marchés ou ruptures            | Likert 1–7 | Plus élevé = plus innovant                    | Plus ce score est élevé, plus **Build** est probable                         |
-| SV4  | Knowledge Accumulation Value    | Mesure l’intérêt stratégique d’apprendre en construisant ou en opérant la capacité | Likert 1–7 | Plus élevé = plus d’apprentissage stratégique | Plus ce score est élevé, plus l’internalisation crée de la valeur            |
+| Code | Variable | Definition | Scale | Direction | Main Hypothesis |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| SV1 | Core Strategic Relevance | Measures to what extent the capability is core to the business model | Likert 1–7 | Higher = More strategic | The more strategic the capability, the more **Build** or **Partner** is favored |
+| SV2 | Differentiation Contribution | Measures the contribution to competitive differentiation | Likert 1–7 | Higher = More differentiating | The stronger the differentiation, the less appropriate a standard **Buy** becomes |
+| SV3 | Innovation/Disruption Potential | Measures the potential to create new use cases, markets, or disruptions | Likert 1–7 | Higher = More innovative | The higher this score, the more likely **Build** is chosen |
+| SV4 | Knowledge Accumulation Value | Measures the strategic interest of learning by building or operating the capability | Likert 1–7 | Higher = More strategic learning | The higher this score, the more value internalizing creates |
 
-### Formule
+### Formula
 
 [
 SVS = \frac{SV1_n + SV2_n + SV3_n + SV4_n}{4}
 ]
 
-où (x_n) est la variable normalisée sur 100.
+Where (x_n) is the normalized variable scaled out of 100.
 
-### Normalisation
+### Normalization
 
-Pour une échelle 1–7 :
+For a 1–7 scale:
 
 [
 x_n = \frac{x-1}{6} \times 100
@@ -84,15 +93,15 @@ x_n = \frac{x-1}{6} \times 100
 
 ## 2.2 Internal Capability Score (ICS)
 
-| Code | Variable               | Définition                                                   | Échelle    | Sens                                       | Hypothèse principale                                     |
-| ---- | ---------------------- | ------------------------------------------------------------ | ---------- | ------------------------------------------ | -------------------------------------------------------- |
-| IC1  | Engineering Expertise  | Niveau réel de compétence technique de construction          | Likert 1–7 | Plus élevé = plus de capacité interne      | Plus élevé, plus **Build** est faisable                  |
-| IC2  | Domain Expertise       | Compréhension métier nécessaire pour concevoir la solution   | Likert 1–7 | Plus élevé = meilleure maîtrise du domaine | Plus élevé, plus le build sur mesure est crédible        |
-| IC3  | Delivery Maturity      | Capacité à livrer dans le temps, avec qualité et gouvernance | Likert 1–7 | Plus élevé = meilleure exécution           | Favorise **Build**                                       |
-| IC4  | Human Bandwidth        | Disponibilité concrète des équipes                           | Likert 1–7 | Plus élevé = plus de bande passante        | Faible score pénalise **Build**                          |
-| IC5  | Run/Operate Capability | Capacité à exploiter la solution en production               | Likert 1–7 | Plus élevé = exploitation maîtrisée        | Plus élevé, plus **Build** ou **Partner** est soutenable |
+| Code | Variable | Definition | Scale | Direction | Main Hypothesis |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| IC1 | Engineering Expertise | Actual level of technical building expertise | Likert 1–7 | Higher = Higher internal capability | Higher score makes **Build** more feasible |
+| IC2 | Domain Expertise | Business understanding necessary to design the solution | Likert 1–7 | Higher = Better domain mastery | Higher score makes custom build more credible |
+| IC3 | Delivery Maturity | Ability to deliver on time, with quality and proper governance | Likert 1–7 | Higher = Better execution | Favors **Build** |
+| IC4 | Human Bandwidth | Actual availability of teams | Likert 1–7 | Higher = More bandwidth | Low score penalizes **Build** |
+| IC5 | Run/Operate Capability | Ability to operate the solution in production | Likert 1–7 | Higher = Mastered operations | Higher score makes **Build** or **Partner** sustainable |
 
-### Formule
+### Formula
 
 [
 ICS = \frac{IC1_n + IC2_n + IC3_n + IC4_n + IC5_n}{5}
@@ -102,16 +111,16 @@ ICS = \frac{IC1_n + IC2_n + IC3_n + IC4_n + IC5_n}{5}
 
 ## 2.3 Procurement & Externalization Capability Score (PECS)
 
-| Code | Variable                   | Définition                                                | Échelle    | Sens                                            | Hypothèse principale                    |
-| ---- | -------------------------- | --------------------------------------------------------- | ---------- | ----------------------------------------------- | --------------------------------------- |
-| PE1  | RFP Maturity               | Capacité à spécifier, consulter et comparer le marché     | Likert 1–7 | Plus élevé = meilleur achat                     | Favorise **Buy**, **Rent**, **Partner** |
-| PE2  | Contracting Capability     | Capacité à structurer des contrats robustes               | Likert 1–7 | Plus élevé = meilleure protection contractuelle | Favorise externalisation                |
-| PE3  | Vendor Governance          | Capacité à piloter le fournisseur                         | Likert 1–7 | Plus élevé = meilleure gouvernance              | Favorise externalisation                |
-| PE4  | SLA Management             | Capacité à piloter la qualité de service                  | Likert 1–7 | Plus élevé = maîtrise opérationnelle externe    | Favorise **Rent**                       |
-| PE5  | Integration Maturity       | Capacité à intégrer proprement une solution achetée/louée | Likert 1–7 | Plus élevé = meilleure intégration              | Favorise **Buy/Rent**                   |
-| PE6  | Exit Management Capability | Capacité à préparer et exécuter une sortie fournisseur    | Likert 1–7 | Plus élevé = meilleure réversibilité            | Réduit le risque de lock-in             |
+| Code | Variable | Definition | Scale | Direction | Main Hypothesis |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| PE1 | RFP Maturity | Ability to specify requirements, consult, and benchmark the market | Likert 1–7 | Higher = Better purchasing capability | Favors **Buy**, **Rent**, **Partner** |
+| PE2 | Contracting Capability | Ability to structure robust contracts | Likert 1–7 | Higher = Better contractual protection | Favors externalization |
+| PE3 | Vendor Governance | Ability to manage and steer the vendor | Likert 1–7 | Higher = Better governance | Favors externalization |
+| PE4 | SLA Management | Ability to manage service quality | Likert 1–7 | Higher = External operational mastery | Favors **Rent** |
+| PE5 | Integration Maturity | Ability to cleanly integrate a purchased/rented solution | Likert 1–7 | Higher = Better integration | Favors **Buy/Rent** |
+| PE6 | Exit Management Capability | Ability to prepare and enforce a vendor exit strategy | Likert 1–7 | Higher = Better reversibility | Reduces lock-in risk |
 
-### Formule
+### Formula
 
 [
 PECS = \frac{PE1_n + PE2_n + PE3_n + PE4_n + PE5_n + PE6_n}{6}
@@ -121,15 +130,15 @@ PECS = \frac{PE1_n + PE2_n + PE3_n + PE4_n + PE5_n + PE6_n}{6}
 
 ## 2.4 Technology Maturity & Accessibility Score (TMAS)
 
-| Code | Variable                 | Définition                                           | Échelle    | Sens                                     | Hypothèse principale                               |
-| ---- | ------------------------ | ---------------------------------------------------- | ---------- | ---------------------------------------- | -------------------------------------------------- |
-| TM1  | Standards Maturity       | Existence de standards stables et répandus           | Likert 1–7 | Plus élevé = plus mature                 | Plus élevé, plus **Buy/Rent** devient viable       |
-| TM2  | Tooling Maturity         | Qualité et maturité de l’outillage                   | Likert 1–7 | Plus élevé = meilleure industrialisation | Favorise externalisation ou build efficace         |
-| TM3  | Talent Availability      | Disponibilité des compétences sur le marché          | Likert 1–7 | Plus élevé = accès plus simple           | Favorise toutes les options, surtout **Build**     |
-| TM4  | Ecosystem Maturity       | Maturité des fournisseurs, intégrateurs, communautés | Likert 1–7 | Plus élevé = écosystème plus stable      | Favorise **Buy/Rent/Partner**                      |
-| TM5  | Technology Accessibility | Facilité réelle d’accès à la technologie             | Likert 1–7 | Plus élevé = techno accessible           | Plus élevé, moins le build exploratoire est risqué |
+| Code | Variable | Definition | Scale | Direction | Main Hypothesis |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| TM1 | Standards Maturity | Existence of stable and widespread standards | Likert 1–7 | Higher = More mature | Higher score makes **Buy/Rent** more viable |
+| TM2 | Tooling Maturity | Quality and maturity of the tooling ecosystems | Likert 1–7 | Higher = Better industrialization | Favors externalization or efficient build |
+| TM3 | Talent Availability | Availability of skills on the market | Likert 1–7 | Higher = Easier access | Favors all options, particularly **Build** |
+| TM4 | Ecosystem Maturity | Maturity of vendors, integrators, and communities | Likert 1–7 | Higher = More stable ecosystem | Favors **Buy/Rent/Partner** |
+| TM5 | Technology Accessibility | Real ease of access to the technology | Likert 1–7 | Higher = High tech accessibility | Higher score reduces exploratory build risk |
 
-### Formule
+### Formula
 
 [
 TMAS = \frac{TM1_n + TM2_n + TM3_n + TM4_n + TM5_n}{5}
@@ -139,14 +148,14 @@ TMAS = \frac{TM1_n + TM2_n + TM3_n + TM4_n + TM5_n}{5}
 
 ## 2.5 Economic Attractiveness Score (EAS)
 
-| Code | Variable                         | Définition                                    | Échelle                    | Sens                                                 | Hypothèse principale                               |
-| ---- | -------------------------------- | --------------------------------------------- | -------------------------- | ---------------------------------------------------- | -------------------------------------------------- |
-| EA1  | Initial Cost Attractiveness      | Attractivité du coût initial                  | Quantitative ou Likert 1–7 | Plus élevé = plus attractif                          | Favorise l’option la plus accessible à court terme |
-| EA2  | 3-Year TCO Attractiveness        | Attractivité du coût total sur 3 ans          | Quantitative ou Likert 1–7 | Plus élevé = meilleur profil économique              | Variable structurante                              |
-| EA3  | Cost of Evolution Attractiveness | Coût attendu des évolutions futures           | Likert 1–7                 | Plus élevé = solution plus évolutive à coût maîtrisé | Essentiel pour arbitrer build vs buy               |
-| EA4  | Time-to-Value Attractiveness     | Rapidité avec laquelle la valeur est capturée | Likert 1–7                 | Plus élevé = retour plus rapide                      | Favorise **Buy/Rent** en général                   |
+| Code | Variable | Definition | Scale | Direction | Main Hypothesis |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| EA1 | Initial Cost Attractiveness | Attractiveness of the upfront initial cost | Likert 1–7 | Higher = More attractive | Favors the most accessible short-term option |
+| EA2 | 3-Year TCO Attractiveness | Total Cost of Ownership attractiveness over 3 years | Likert 1–7 | Higher = Better economic profile | Structuring variable |
+| EA3 | Cost of Evolution Attractiveness | Expected cost of future evolutions | Likert 1–7 | Higher = Scalable solution with controlled costs | Essential for arbitrating Build vs Buy |
+| EA4 | Time-to-Value Attractiveness | Speed at which value is captured | Likert 1–7 | Higher = Faster ROI | Generally favors **Buy/Rent** |
 
-### Formule
+### Formula
 
 [
 EAS = \frac{EA1_n + EA2_n + EA3_n + EA4_n}{4}
@@ -156,15 +165,15 @@ EAS = \frac{EA1_n + EA2_n + EA3_n + EA4_n}{4}
 
 ## 2.6 Control, Compliance & Sovereignty Score (CCSS)
 
-| Code | Variable                 | Définition                                     | Échelle    | Sens                                  | Hypothèse principale                       |
-| ---- | ------------------------ | ---------------------------------------------- | ---------- | ------------------------------------- | ------------------------------------------ |
-| CC1  | Data Sensitivity         | Sensibilité des données manipulées             | Likert 1–7 | Plus élevé = besoin de contrôle accru | Favorise **Build** ou **Buy contrôlé**     |
-| CC2  | Regulatory Burden        | Niveau de contrainte réglementaire             | Likert 1–7 | Plus élevé = forte contrainte         | Réduit la latitude du **Rent** public      |
-| CC3  | Roadmap Control Need     | Besoin de maîtriser les évolutions produit     | Likert 1–7 | Plus élevé = besoin de contrôle       | Favorise **Build**                         |
-| CC4  | Operational Control Need | Besoin de contrôle sur les opérations          | Likert 1–7 | Plus élevé = plus d’internalisation   | Favorise **Build**                         |
-| CC5  | Sovereignty Requirement  | Besoin de souveraineté technologique/juridique | Likert 1–7 | Plus élevé = forte exigence           | Défavorable à certaines formes de **Rent** |
+| Code | Variable | Definition | Scale | Direction | Main Hypothesis |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| CC1 | Data Sensitivity | Sensitivity of handled data | Likert 1–7 | Higher = Increased need for control | Favors **Build** or controlled **Buy** |
+| CC2 | Regulatory Burden | Level of regulatory constraints | Likert 1–7 | Higher = Heavy constraint | Reduces latitude for public **Rent** |
+| CC3 | Roadmap Control Need | Need to control product evolutions | Likert 1–7 | Higher = Need for control | Favors **Build** |
+| CC4 | Operational Control Need | Need for operational control | Likert 1–7 | Higher = More internalization | Favors **Build** |
+| CC5 | Sovereignty Requirement | Need for technological/legal sovereignty | Likert 1–7 | Higher = High requirement | Unfavorable to some forms of **Rent** |
 
-### Formule
+### Formula
 
 [
 CCSS = \frac{CC1_n + CC2_n + CC3_n + CC4_n + CC5_n}{5}
@@ -174,16 +183,16 @@ CCSS = \frac{CC1_n + CC2_n + CC3_n + CC4_n + CC5_n}{5}
 
 ## 2.7 Risk Exposure Score (RES)
 
-| Code | Variable              | Définition                                                   | Échelle    | Sens                     | Hypothèse principale                   |
-| ---- | --------------------- | ------------------------------------------------------------ | ---------- | ------------------------ | -------------------------------------- |
-| RE1  | Vendor Fragility Risk | Risque de fragilité financière/opérationnelle du fournisseur | Likert 1–7 | Plus élevé = plus risqué | Pénalise **Buy/Rent**                  |
-| RE2  | Geopolitical Risk     | Exposition géopolitique/juridictionnelle                     | Likert 1–7 | Plus élevé = plus risqué | Pénalise externalisation               |
-| RE3  | Security Risk         | Risque cyber/sécurité inhérent                               | Likert 1–7 | Plus élevé = plus risqué | Pénalise l’option concernée            |
-| RE4  | Legal/Compliance Risk | Risque juridique et de non-conformité                        | Likert 1–7 | Plus élevé = plus risqué | Pénalise externalisation non maîtrisée |
-| RE5  | Dependency Risk       | Risque de dépendance excessive                               | Likert 1–7 | Plus élevé = plus risqué | Pénalise **Buy/Rent**                  |
-| RE6  | Immaturity/Beta Risk  | Risque lié à la jeunesse de la technologie                   | Likert 1–7 | Plus élevé = plus risqué | Pénalise option immature               |
+| Code | Variable | Definition | Scale | Direction | Main Hypothesis |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| RE1 | Vendor Fragility Risk | Risk of vendor financial/operational fragility | Likert 1–7 | Higher = Higher risk | Penalizes **Buy/Rent** |
+| RE2 | Geopolitical Risk | Geopolitical/jurisdictional exposure | Likert 1–7 | Higher = Higher risk | Penalizes externalization |
+| RE3 | Security Risk | Inherent cyber/security risk | Likert 1–7 | Higher = Higher risk | Penalizes the concerned option |
+| RE4 | Legal/Compliance Risk | Legal and non-compliance risk | Likert 1–7 | Higher = Higher risk | Penalizes uncontrolled externalization |
+| RE5 | Dependency Risk | Risk of excessive dependency | Likert 1–7 | Higher = Higher risk | Penalizes **Buy/Rent** |
+| RE6 | Immaturity/Beta Risk | Risk linked to technology novelty | Likert 1–7 | Higher = Higher risk | Penalizes immature options |
 
-### Formule
+### Formula
 
 [
 RES = \frac{RE1_n + RE2_n + RE3_n + RE4_n + RE5_n + RE6_n}{6}
@@ -193,16 +202,16 @@ RES = \frac{RE1_n + RE2_n + RE3_n + RE4_n + RE5_n + RE6_n}{6}
 
 ## 2.8 Flexibility & Reversibility Score (FRS)
 
-| Code | Variable                      | Définition                                | Échelle    | Sens                                         | Hypothèse principale                                   |
-| ---- | ----------------------------- | ----------------------------------------- | ---------- | -------------------------------------------- | ------------------------------------------------------ |
-| FR1  | Ease of Exit                  | Facilité de sortie de la solution         | Likert 1–7 | Plus élevé = meilleure réversibilité         | Favorise **Rent/Partner** bien conçus                  |
-| FR2  | Portability                   | Portabilité technique/donnée/process      | Likert 1–7 | Plus élevé = plus portable                   | Réduit lock-in                                         |
-| FR3  | Modularity                    | Degré de modularité de la solution        | Likert 1–7 | Plus élevé = plus flexible                   | Favorise **Compose**, **Partner**, **Build modulaire** |
-| FR4  | Switching Cost Attractiveness | Faible coût de changement                 | Likert 1–7 | Plus élevé = coût de changement faible       | Favorise options réversibles                           |
-| FR5  | Scalability Elasticity        | Capacité d’élasticité                     | Likert 1–7 | Plus élevé = meilleure flexibilité de charge | Favorise **Rent**                                      |
-| FR6  | Update Velocity               | Capacité à bénéficier vite des évolutions | Likert 1–7 | Plus élevé = innovation rapide               | Favorise **Rent**                                      |
+| Code | Variable | Definition | Scale | Direction | Main Hypothesis |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| FR1 | Ease of Exit | Ease of exiting the solution | Likert 1–7 | Higher = Better reversibility | Favors well-designed **Rent/Partner** |
+| FR2 | Portability | Technical/Data/Process portability | Likert 1–7 | Higher = More portable | Reduces lock-in |
+| FR3 | Modularity | Degree of solution modularity | Likert 1–7 | Higher = More flexible | Favors **Compose**, **Partner**, modular **Build** |
+| FR4 | Switching Cost Attractiveness | Low cost of switching out | Likert 1–7 | Higher = Low switching cost | Favors reversible options |
+| FR5 | Scalability Elasticity | Elasticity capability | Likert 1–7 | Higher = Better load flexibility | Favors **Rent** |
+| FR6 | Update Velocity | Ability to quickly benefit from updates | Likert 1–7 | Higher = Rapid innovation | Favors **Rent** |
 
-### Formule
+### Formula
 
 [
 FRS = \frac{FR1_n + FR2_n + FR3_n + FR4_n + FR5_n + FR6_n}{6}
@@ -212,14 +221,14 @@ FRS = \frac{FR1_n + FR2_n + FR3_n + FR4_n + FR5_n + FR6_n}{6}
 
 ## 2.9 Option Value Score (OVS)
 
-| Code | Variable               | Définition                                 | Échelle    | Sens                               | Hypothèse principale                |
-| ---- | ---------------------- | ------------------------------------------ | ---------- | ---------------------------------- | ----------------------------------- |
-| OV1  | Technology Uncertainty | Incertitude sur l’évolution technologique  | Likert 1–7 | Plus élevé = plus d’incertitude    | Accroît la valeur de la flexibilité |
-| OV2  | Demand Uncertainty     | Incertitude sur le volume ou l’usage futur | Likert 1–7 | Plus élevé = plus d’incertitude    | Favorise **Rent**                   |
-| OV3  | Innovation Velocity    | Vitesse d’évolution du marché/produit      | Likert 1–7 | Plus élevé = mouvement rapide      | Favorise **Rent**                   |
-| OV4  | Exit/Change Value      | Valeur stratégique de pouvoir changer vite | Likert 1–7 | Plus élevé = forte valeur d’option | Favorise **Rent/Partner**           |
+| Code | Variable | Definition | Scale | Direction | Main Hypothesis |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| OV1 | Technology Uncertainty | Uncertainty regarding tech evolution | Likert 1–7 | Higher = More uncertainty | Increases flexibility value |
+| OV2 | Demand Uncertainty | Uncertainty regarding future volume/usage | Likert 1–7 | Higher = More uncertainty | Favors **Rent** |
+| OV3 | Innovation Velocity | Market/Product evolution speed | Likert 1–7 | Higher = Fast moving | Favors **Rent** |
+| OV4 | Exit/Change Value | Strategic value of pivoting quickly | Likert 1–7 | Higher = Strong option value | Favors **Rent/Partner** |
 
-### Formule
+### Formula
 
 [
 OVS = \frac{OV1_n + OV2_n + OV3_n + OV4_n}{4}
@@ -227,56 +236,54 @@ OVS = \frac{OV1_n + OV2_n + OV3_n + OV4_n}{4}
 
 ---
 
-# 3. Variables de contexte complémentaires
+# 3. Context Variables
 
-Elles ne rentrent pas forcément toutes dans le score principal, mais elles servent pour les règles éliminatoires et l’interprétation.
+These are not necessarily factored directly into the primary score, but serve for exclusionary rules and interpretation.
 
-| Code | Variable                         | Définition                                      | Type         |
-| ---- | -------------------------------- | ----------------------------------------------- | ------------ |
-| CX1  | Capability Type                  | Commodity / Differentiating / Core / Disruptive | Catégorielle |
-| CX2  | Lifecycle Type                   | Disposable / Transitional / Enduring            | Catégorielle |
-| CX3  | Time Criticality                 | Urgence business                                | 0–100        |
-| CX4  | Mandatory Sovereignty Constraint | Exigence absolue de souveraineté                | Booléenne    |
-| CX5  | Reuse Availability               | Existence de briques réutilisables              | 0–100        |
-| CX6  | Brand Leverage Potential         | Valeur potentielle de signal / réputation       | 0–100        |
-| CX7  | Review Interval Target           | Horizon de révision de la décision              | Mois         |
-| CX8  | Trigger Exposure                 | Exposition aux événements de rupture            | 0–100        |
-
----
-
-# 4. Hypothèses de recherche
-
-Voici une base propre, formulable dans une thèse.
-
-## Hypothèses principales
-
-**H1.** Plus le **Strategic Value Score** est élevé, plus la probabilité d’une décision **Build** ou **Partner** augmente.
-
-**H2.** Plus l’**Internal Capability Score** est élevé, plus l’attractivité relative du **Build** augmente.
-
-**H3.** Plus le **Procurement & Externalization Capability Score** est élevé, plus l’attractivité relative de **Buy**, **Rent** et **Partner** augmente.
-
-**H4.** Plus le **Technology Maturity & Accessibility Score** est élevé, plus **Buy** et **Rent** deviennent attractifs.
-
-**H5.** Plus le **Control, Compliance & Sovereignty Score** est élevé, plus **Build** devient attractif, et plus certaines formes de **Rent** deviennent moins attractives.
-
-**H6.** Plus le **Risk Exposure Score** externe est élevé, plus **Buy** et **Rent** perdent en attractivité relative.
-
-**H7.** Plus le **Flexibility & Reversibility Score** est élevé, plus **Rent** et **Partner** gagnent en attractivité.
-
-**H8.** Plus le **Option Value Score** est élevé, plus **Rent** est favorable, toutes choses égales par ailleurs.
-
-**H9.** La disponibilité de **Reuse** réduit le besoin de Build from scratch, indépendamment de l’alternative de gouvernance retenue.
-
-**H10.** La relation entre criticité stratégique et décision de gouvernance est modérée par la maturité technologique et la capacité interne.
+| Code | Variable | Definition | Type |
+| :--- | :--- | :--- | :--- |
+| CX1 | Capability Type | Commodity / Differentiating / Core / Disruptive | Categorical |
+| CX2 | Lifecycle Type | Disposable / Transitional / Enduring | Categorical |
+| CX3 | Time Criticality | Business urgency | 0–100 |
+| CX4 | Mandatory Sovereignty Constraint | Absolute sovereignty requirement | Boolean |
+| CX5 | Reuse Availability | Existence of reusable components | 0–100 |
+| CX6 | Brand Leverage Potential | Potential signaling / reputation value | 0–100 |
+| CX7 | Review Interval Target | Horizon for revising the decision | Months |
+| CX8 | Trigger Exposure | Exposure to disrupting events | 0–100 |
 
 ---
 
-# 5. Poids du modèle
+# 4. Research Hypotheses
 
-## 5.1 Poids des dimensions
+## Main Hypotheses
 
-À calibrer ensuite empiriquement, mais voici une base initiale cohérente :
+**H1.** The higher the **Strategic Value Score**, the higher the probability of a **Build** or **Partner** decision.
+
+**H2.** The higher the **Internal Capability Score**, the higher the relative attractiveness of **Build**.
+
+**H3.** The higher the **Procurement & Externalization Capability Score**, the higher the relative attractiveness of **Buy**, **Rent**, and **Partner**.
+
+**H4.** The higher the **Technology Maturity & Accessibility Score**, the more attractive **Buy** and **Rent** become.
+
+**H5.** The higher the **Control, Compliance & Sovereignty Score**, the more attractive **Build** becomes, and certain forms of **Rent** become less attractive.
+
+**H6.** The higher the external **Risk Exposure Score**, the more **Buy** and **Rent** lose relative attractiveness.
+
+**H7.** The higher the **Flexibility & Reversibility Score**, the more **Rent** and **Partner** gain attractiveness.
+
+**H8.** The higher the **Option Value Score**, the more favorable **Rent** becomes, all else being equal.
+
+**H9.** The availability of **Reuse** reduces the need for from-scratch Build, regardless of the chosen governance alternative.
+
+**H10.** The relationship between strategic criticality and governance decision is moderated by technology maturity and internal capability.
+
+---
+
+# 5. Model Weights
+
+## 5.1 Dimension Weights
+
+These represent a coherent foundational baseline to be empirically calibrated later on:
 
 [
 w_{SVS}=0.18
@@ -303,13 +310,13 @@ w_{RES}=0.10
 w_{FRS}=0.10
 ]
 
-L’OVS peut être traité à part comme correcteur spécifique du **Rent**, ou intégré dans FRS si tu veux un modèle plus compact.
+The OVS can be treated separately as a specific modifier for **Rent**, or integrated into FRS for a more compact model.
 
 ---
 
-# 6. Formules d’utilité par alternative
+# 6. Alternative Utility Formulas
 
-## 6.1 Score Build
+## 6.1 Build Score
 
 [
 U_{Build} =
@@ -322,15 +329,15 @@ U_{Build} =
 0.10 \cdot (100-EAS_{ext})
 ]
 
-Interprétation :
+Interpretation:
 
-* plus stratégique,
-* plus contrôlé,
-* plus maîtrisable en interne,
-* moins l’option externe est économiquement irrésistible,
-  alors plus Build devient attractif.
+* Highly strategic,
+* Highly controlled,
+* Very manageable internally,
+* Low economic appeal from external options,
+  ...then Build is highly attractive.
 
-## 6.2 Score Buy
+## 6.2 Buy Score
 
 [
 U_{Buy} =
@@ -343,16 +350,16 @@ U_{Buy} =
 0.09 \cdot FRS
 ]
 
-Interprétation :
+Interpretation:
 
-* peu différenciant,
-* marché mature,
-* bon achat,
-* économie favorable,
-* risque fournisseur faible,
-  alors Buy est favorisé.
+* Little differentiation,
+* Mature market,
+* Good procurement capability,
+* Favorable economics,
+* Low vendor risk,
+  ...then Buy is heavily favored.
 
-## 6.3 Score Rent
+## 6.3 Rent Score
 
 [
 U_{Rent} =
@@ -365,15 +372,15 @@ U_{Rent} =
 0.10 \cdot (100-RES)
 ]
 
-Interprétation :
+Interpretation:
 
-* haute flexibilité,
-* forte valeur d’option,
-* innovation rapide,
-* externalisation maîtrisée,
-  alors Rent devient très attractif.
+* High flexibility demanded,
+* Strong option value,
+* Fast innovation cycle,
+* Mastered externalization,
+  ...then Rent becomes very attractive.
 
-## 6.4 Score Partner
+## 6.4 Partner Score
 
 [
 U_{Partner} =
@@ -386,119 +393,120 @@ U_{Partner} =
 0.18 \cdot CollaborationFit
 ]
 
-avec :
+With:
 
 [
 CollaborationFit = \frac{CF1_n + CF2_n + CF3_n + CF4_n}{4}
 ]
 
-où :
+Where:
 
-* CF1 = volonté de co-développement,
-* CF2 = alignement stratégique fournisseur,
-* CF3 = gouvernance partagée possible,
-* CF4 = partage de propriété intellectuelle acceptable.
-
----
-
-# 7. Règles éliminatoires
-
-Le modèle ne doit pas être purement additif. Il faut des garde-fous.
-
-## Exemples
-
-### Règle 1
-
-[
-\text{Si } MandatorySovereignty = TRUE \text{ et } CCSS > 85,
-\text{ alors } Rent_{public} = disqualifié
-]
-
-### Règle 2
-
-[
-\text{Si } ICS < 30 \text{ et } TimeCriticality > 80,
-\text{ alors } Build = disqualifié
-]
-
-### Règle 3
-
-[
-\text{Si } RES > 80 \text{ pour un fournisseur donné,}
-\text{ alors } Buy/Rent = disqualifié \text{ sauf mitigation documentée}
-]
-
-### Règle 4
-
-[
-\text{Si } LifecycleType = Disposable \text{ et } SVS < 40,
-\text{ alors } Build_heavy = déconseillé
-]
-
-### Règle 5
-
-[
-\text{Si } ReuseAvailability > 70,
-\text{ alors } Reuse = obligatoire comme première option étudiée
-]
+* CF1 = Willingness for co-development,
+* CF2 = Vendor strategic alignment,
+* CF3 = Shared governance potential,
+* CF4 = Acceptable intellectual property sharing.
 
 ---
 
-# 8. Score final et décision
+# 7. Elimination Rules
 
-## 8.1 Décision brute
+The model cannot be purely additive. Guardrails must be enforced.
+
+## Examples
+
+### Rule 1
+
+[
+\text{If } MandatorySovereignty = TRUE \text{ and } CCSS > 85,
+\text{ then } Rent_{public} = disqualified
+]
+
+### Rule 2
+
+[
+\text{If } ICS < 30 \text{ and } TimeCriticality > 80,
+\text{ then } Build = disqualified
+]
+
+### Rule 3
+
+[
+\text{If } RES > 80 \text{ for a given vendor,}
+\text{ then } Buy/Rent = disqualified \text{ unless mitigation is documented}
+]
+
+### Rule 4
+
+[
+\text{If } LifecycleType = Disposable \text{ and } SVS < 40,
+\text{ then } Build\_heavy = discouraged
+]
+
+### Rule 5
+
+[
+\text{If } ReuseAvailability > 70,
+\text{ then } Reuse = mandatory as the first studied option
+]
+
+---
+
+# 8. Final Score and Decision
+
+## 8.1 Base Decision
 
 [
 Decision = \arg\max(U_{Build}, U_{Buy}, U_{Rent}, U_{Partner})
 ]
 
-## 8.2 Score de confiance
+## 8.2 Confidence Score
 
-Tu peux calculer un score de confiance simple :
+A simple confidence score can be calculated:
 
 [
 Confidence = U_{max} - U_{second}
 ]
 
-Interprétation indicative :
+Indicative interpretation:
 
-* < 5 : arbitrage serré
-* 5 à 15 : préférence modérée
-* > 15 : préférence forte
+* < 5: Tight trade-off
+* 5 to 15: Moderate preference
+* > 15: Strong preference
 
-## 8.3 Score de robustesse
+## 8.3 Robustness Score
 
-Tu peux ensuite faire varier les poids de ±10 % et mesurer si la décision change.
+Permute the weights by ±10% and measure if the decision remains stable.
 
 [
-Robustness = \frac{\text{nombre de simulations où la décision reste identique}}{\text{nombre total de simulations}}
+Robustness = \frac{\text{number of simulations where the decision remains identical}}{\text{total number of simulations}}
 \times 100
 ]
 
 ---
 
-# 9. Sortie attendue du modèle
+# 9. Expected Model Output
 
-Le moteur de décision doit retourner au minimum :
+The decision engine must return at minimum:
 
-| Élément                  | Description                                   |
-| ------------------------ | --------------------------------------------- |
-| Primary Recommendation   | Alternative la mieux classée                  |
-| Secondary Recommendation | Deuxième meilleure option                     |
-| Utility Scores           | Scores Build / Buy / Rent / Partner           |
-| Confidence Score         | Écart entre top 1 et top 2                    |
-| Dominant Drivers         | Variables ayant le plus influencé la décision |
-| Critical Risks           | Variables de risque bloquantes                |
-| Reuse Recommendation     | Oui / Non / Partiel                           |
-| Review Interval          | Date ou fréquence de réévaluation             |
-| Trigger List             | Liste des événements déclencheurs             |
+| Element | Description |
+| :--- | :--- |
+| Primary Recommendation | Top ranked alternative |
+| Secondary Recommendation | Second best option |
+| Utility Scores | Calculated scores for Build / Buy / Rent / Partner |
+| Confidence Score | Gap between top 1 and top 2 |
+| Dominant Drivers | Variables that carried the most influence over the decision |
+| Critical Risks | Blocking risk variables |
+| Reuse Recommendation | Yes / No / Partial |
+| Review Interval | Date or frequency of re-evaluation |
+| Trigger List | List of triggering events for reassessment |
 
 ---
 
-# 10. Version programmatique consolidée
+# 10. Consolidated Programmatic Algorithm
 
 ```text
 INPUT:
+  Real-world metrics via Web Search
   Strategic variables
   Internal capability variables
   Procurement capability variables
@@ -515,15 +523,7 @@ STEP 1:
 
 STEP 2:
   Compute:
-    SVS
-    ICS
-    PECS
-    TMAS
-    EAS
-    CCSS
-    RES
-    FRS
-    OVS
+    SVS, ICS, PECS, TMAS, EAS, CCSS, RES, FRS, OVS
 
 STEP 3:
   Check mandatory rules:
@@ -534,10 +534,7 @@ STEP 3:
 
 STEP 4:
   Compute alternative utilities:
-    U_Build
-    U_Buy
-    U_Rent
-    U_Partner
+    U_Build, U_Buy, U_Rent, U_Partner
 
 STEP 5:
   Rank alternatives
@@ -549,5 +546,6 @@ STEP 6:
     Review interval
 
 STEP 7:
+  Print Web Search Sources & Market Anchors
   Output decision package
 ```
