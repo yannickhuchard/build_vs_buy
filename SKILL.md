@@ -499,6 +499,7 @@ The decision engine must return at minimum:
 | Reuse Recommendation | Yes / No / Partial |
 | Review Interval | Date or frequency of re-evaluation |
 | Trigger List | List of triggering events for reassessment |
+| Executive Summary | A concise rationale that articulates the strategic logic binding the data and rules to the final decision |
 
 ---
 
@@ -547,5 +548,6 @@ STEP 6:
 
 STEP 7:
   Print Web Search Sources & Market Anchors
+  Draft Executive Summary and Strategic Rationale
   Output decision package
 ```
