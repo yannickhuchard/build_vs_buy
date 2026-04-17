@@ -45,3 +45,22 @@ Once installed, simply prompt your Agent:
 > *"Run the Build vs Buy decision model for our proposed new Cloud CRM platform. We are a medium-sized enterprise in France."*
 
 The agent will seamlessly inject the skill into its context window, browse the web for real-time market/labor statistics, calculate the multidimensional utility score, cross-check mandatory regulatory/sovereignty rules, and deliver a comprehensive **Executive Summary**.
+
+### Example Output
+
+When prompted with a scenario such as:
+> *"As a 120-year old European bank, evaluate replacing our core banking system given we now have Agentic Coding."*
+
+The Agent automatically searches market constraints (e.g., European DORA regulations, current legacy migration failure rates) and outputs a mathematically-backed decision package:
+
+| Element | Description |
+| :--- | :--- |
+| **Primary Recommendation** | **BUILD** |
+| **Secondary Recommendation** | **PARTNER** (With a joint-venture systems integrator) |
+| **Utility Scores** | Build: 72.36 \| Partner: 64.29 \| Buy: 40.86 \| Rent: N/A |
+| **Confidence Score** | **8.07** *(Moderate/Strong Preference for Build)* |
+| **Dominant Drivers** | 1. `CCSS` (DORA mandates absolute control).<br>2. `ICS` (Agentic Coding neutralizes the technical talent barrier).<br>3. `SVS` (Core banking is the absolute market differentiator). |
+| **Critical Risks** | Long-term operational maintenance (`IC5`) relies heavily on the reliability of AI agents in production environments. |
+| **Reuse Recommendation** | **Yes (Mandatory)**: A progressive, modular build integrating established ledger microservices rather than a monolithic rebuild. |
+| **Review Interval** | 6 Months (To reassess Agentic workflow velocity). |
+| **Executive Summary** | Historically, a 120-year-old bank attempting to build a custom core banking suite would suffer timeline bloat (favoring a strict "Buy" strategy). However, 2026 market data indicates high failure rates with monolithic "Buy" migrations due to integration friction and DORA regulations. By introducing **Agentic Coding** into the equation, the most strategic and compliant approach flips mathematically to a modular **Build strategy** utilizing AI code generation to progressively replace legacy architecture while maintaining absolute data sovereignty. |
